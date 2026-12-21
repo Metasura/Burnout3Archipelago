@@ -158,8 +158,7 @@ class PS2Context(CommonContext):
     
     async def server_auth(self, password_requested: bool = False):
         if password_requested and not self.password:
-            await super().server_auth(password_requested)
-            return
+            await super(PS2Context, self).server_auth(password_requested)
         
         await self.get_username()
         await self.send_connect()
